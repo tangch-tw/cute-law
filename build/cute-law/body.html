@@ -1,0 +1,204 @@
+<body>
+<header>
+  <div class="wrap">
+    <h1>中國科大法規導航</h1>
+    <div class="sub">中國科技大學　｜　115 學年度全校法規彙編全文檢索　｜　供本校師生查詢</div>
+    <nav class="tabs" role="tablist">
+      <button id="t-cover" role="tab" aria-selected="true"  onclick="tab('cover')">封面</button>
+      <button id="t-nav"   role="tab" aria-selected="false" onclick="tab('nav')">法規導航</button>
+      <button id="t-list"  role="tab" aria-selected="false" onclick="tab('list')">法規總目</button>
+      <button id="t-fit"   role="tab" aria-selected="false" onclick="tab('fit')">法規縫合</button>
+      <button id="t-help"  role="tab" aria-selected="false" onclick="tab('help')">使用說明</button>
+      <button id="t-src"   role="tab" aria-selected="false" onclick="tab('src')">資料來源與限制</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ====================================================== 封面 -->
+<section id="p-cover" class="panel on">
+  <div class="cover">
+    <div class="org">中　國　科　技　大　學</div>
+    <div class="en">CHINA UNIVERSITY OF TECHNOLOGY</div>
+    <div class="rule"></div>
+    <h1>115 學年度<br>全校法規彙編</h1>
+    <div class="rule"></div>
+    <div class="src">查獎助學金、住宿、請假、課務與各項行政規定<br>資料來源為學校 115 學年度全校法規彙編</div>
+    <div class="stats">
+      <div class="st"><div class="n">__NLAW__</div><div class="k">份規章</div></div>
+      <div class="st"><div class="n">__NCARD__</div><div class="k">條文與點次</div></div>
+      <div class="st"><div class="n">__NUNIT__</div><div class="k">單位</div></div>
+      <div class="st"><div class="n">__NCHAR__</div><div class="k">萬字全文</div></div>
+    </div>
+    <button class="enter" onclick="tab('nav');document.getElementById('q').focus()">開始查詢　→</button>
+    <div class="foot">本頁就學校 115 學年度全校法規彙編建立檢索介面，供本校師生查詢之用<br>法規效力以彙編原檔與各權責單位公告為準</div>
+  </div>
+
+  <div class="coverlist">
+    <div><b>這個網站做什麼</b>把全校法規彙編的 644 份規章拆成條文建索引，打關鍵字就找得到條號與全文，不必逐份開啟 Word 檔。</div>
+    <div><b>誰會用到</b>學生與教職員。學生查獎助學金、住宿、請假、抵免、休退學；教職員查權責、核定層級與最近一次修正日期。</div>
+    <div><b>條號直接查</b>打「學則第 15 條」或「學生獎懲辦法第三條」會直接定位到那一條，國字與阿拉伯數字都認得。</div>
+    <div><b>依單位瀏覽</b>左側可依 29 個單位、法規種類與核定層級篩選，也可以點規章名稱讀整份全文。</div>
+  </div>
+</section>
+
+<!-- ====================================================== 法規導航 -->
+<section id="p-nav" class="panel">
+  <div class="grid">
+    <details class="side" id="filters" open>
+      <summary>篩選條件（單位、法規種類、核定層級）</summary>
+      <h3>單位</h3>
+      <div id="units"></div>
+      <h3 class="h3gap">法規種類</h3>
+      <div class="chips" id="kinds"></div>
+      <h3 class="h3gap">核定層級</h3>
+      <div class="chips" id="levels"></div>
+      <h3 class="h3gap">其他</h3>
+      <div class="chips">
+        <button class="chip" onclick="resetAll()">清除全部篩選</button>
+      </div>
+    </details>
+
+    <div class="maincol">
+      <div class="searchbox">
+        <input type="text" id="q" placeholder="用白話問，或直接打條號，例如：有哪些獎學金、宿舍怎麼申請、學則第15條"
+               oninput="render()" autocomplete="off">
+        <button class="btn pri" onclick="render()">查詢</button>
+      </div>
+      <div class="chips" id="askg" style="margin-bottom:8px"></div>
+      <div class="ask" id="ask"></div>
+      <div id="lawhead"></div>
+      <div class="count" id="count"></div>
+      <div id="tips"></div>
+      <div id="laws"></div>
+      <div id="list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================== 法規總目 -->
+<section id="p-list" class="panel doc">
+  <h2>法規總目</h2>
+  <p>依彙編原分頁順序列出。點規章名稱可直接開啟全文；括號內為核定層級與最近一次核定日期。</p>
+  <div id="toc"></div>
+</section>
+
+<!-- ====================================================== 法規縫合 -->
+<section id="p-fit" class="panel doc">
+  <h2>法規縫合　教育部法規與本校規章對照</h2>
+  <p class="lead" style="background:var(--soft,var(--amberbg));border-left:3pt solid var(--navy);padding:11px 14px;border-radius:8px;line-height:1.9">
+    行政人員依法行政，要知道兩件事：自己單位有哪些校內規章，以及這些規章的上位法規是什麼、有沒有改過。
+    這一頁把《技術及職業教育法規選輯》（教育部，115 年 6 月）的 162 部法規，與本校 115 學年度彙編的
+    636 份規章接起來，供各單位盤點之用。每一組對應關係都再向全國法規資料庫取回歷史條文逐條比對，
+    算出本校規章核定之後，上位法規究竟動了哪幾條。
+  </p>
+  <p class="note" style="font-size:14.9px;color:var(--dim);margin:10px 0 0">
+    注意：《技術及職業教育法規選輯》為 115 年 6 月版，其中四部法規所載修正日期已非現行版本
+    （專科學校法、專科以上學校兼任教師聘任辦法、僑生回國就學及輔導辦法、專科以上學校教師資格審定辦法）。
+    本頁的變動統計以全國法規資料庫現行版本為準，不以選輯所載日期為準。
+  </p>
+  <div class="chips" id="fitnav" style="margin:14px 0"></div>
+  <div id="fitbody"></div>
+
+  <h2 style="margin-top:26px">比對方法與可信度</h2>
+  <table>
+    <tr><th>層級</th><th>作法</th><th>可信度</th></tr>
+    <tr><td>引用</td><td>校內規章全文中出現教育部法規的完整名稱</td>
+        <td>高。文件白紙黑字寫的，不是推測。</td></tr>
+    <tr><td>時序</td><td>在引用成立的配對上，比較教育部法規最近修正日與本校規章核定日</td>
+        <td>高。日期取自兩邊原文。惟年份有落差不等於條文有變動，故時序僅用於決定要不要往下比對。</td></tr>
+    <tr><td>逐條比對</td>
+        <td>就每一組配對，向全國法規資料庫取回本校規章核定當日生效的那一版條文，與現行條文逐條逐字比對，算出修正、增訂、刪除各幾條；該法規無歷史條文可取者，改採沿革記載的修正條次</td>
+        <td>高。變動條次有原文依據。惟上位法規改的條文未必是本校規章所依據的部分，仍須實質核對。</td></tr>
+    <tr><td>主題</td><td>以法規名稱關鍵詞歸類，盤點兩邊各有哪些</td>
+        <td>低。僅供盤點，是否該對接、是否適用，必須由權責單位判斷。</td></tr>
+  </table>
+  <p><b>這一頁不做法律判斷。</b>所有標示都是機械比對產生的線索，不是「違法」或「過期」的結論。
+     本校為私立學校，規範國立學校者、僅適用高級中等學校者、以及屬各年度補助計畫規定者，已加註不適用提醒。</p>
+</section>
+
+<!-- ====================================================== 使用說明 -->
+<section id="p-help" class="panel doc">
+  <h2>一、這個頁面是什麼</h2>
+  <p>學校的 115 學年度全校法規彙編放在 SharePoint，共 644 份校內規章，依單位分成 29 個分頁。要查一條規定，原本得先知道是哪個單位主辦，再開啟該份 Word 檔逐頁找。這個頁面把每一份規章拆成條文與點次，共 __NCARD__ 筆，打關鍵字就能定位。</p>
+  <p>條文文字逐字取自彙編的法規全文欄位，沒有改寫、沒有摘要、沒有另加解釋。</p>
+
+  <h2>二、學生最常問的事</h2>
+  <p>獎助學金有哪些、怎麼申請住宿、請假要辦什麼手續、學分可不可以抵免、休學退學怎麼辦，這些都在搜尋框下方的「學生常問」一排，點一下就帶入查詢。不知道怎麼問的時候，先從那排按起。</p>
+  <p>查到的是規章原文。申請期程、表單與承辦窗口不在規章裡，請依各單位公告辦理。</p>
+
+  <h2>三、三種查法</h2>
+  <h3>查條號</h3>
+  <p>直接打「學則第 15 條」、「學生獎懲辦法第三條」、「差旅費報支要點第五點」，會跳出條號定位模式，直接顯示那一條。阿拉伯數字與國字都認得，有無空格皆可。規章名稱可以省略「中國科技大學」。</p>
+  <h3>查關鍵字</h3>
+  <p>不知道在哪一份規章時，直接打要問的事，例如「兼任教師鐘點」、「學生請假」、「差旅費」。結果上半部先列出命中的規章與命中筆數，下半部才是條文。</p>
+  <h3>依單位瀏覽</h3>
+  <p>左側選單位即可只看該單位主辦的規章。再搭配法規種類與核定層級，可以快速盤點某單位有哪些辦法、哪些要點。</p>
+
+  <h2>四、卡片上的資訊</h2>
+  <table>
+    <tr><th>欄位</th><th>說明</th></tr>
+    <tr><td>單位</td><td>彙編中登載的主辦單位，部分到組別層級。</td></tr>
+    <tr><td>法規種類</td><td>辦法、要點、細則、規則、準則、章程等，依彙編原登載。</td></tr>
+    <tr><td>核定層級</td><td>校務會議、行政會議、董事會議、校長核定或其他會議。修正時應循原核定層級辦理。</td></tr>
+    <tr><td>核定日期</td><td>彙編登載的最近一次核定日期。完整沿革列在該份規章的閱讀模式上方。</td></tr>
+  </table>
+
+  <h2>五、五個提醒</h2>
+  <ol>
+    <li><b>以彙編原檔為準。</b>本頁是 115 學年度彙編的快照。規章修正後，以各單位公告與 SharePoint 上的原檔為準，引用前請確認版本。</li>
+    <li><b>核定層級決定修正程序。</b>要修改一份規章，須循其原核定層級提案。卡片上的核定層級可先用來判斷該送哪一個會議。</li>
+    <li><b>有六份規章彙編未附全文。</b>這幾份在總目中會標示「彙編未附全文」，請逕洽主辦單位索取。</li>
+    <li><b>這裡只有規章，沒有表單與期程。</b>要申請什麼、什麼時候截止、找誰辦，請看該單位的公告或洽承辦人。</li>
+    <li><b>這裡沒有中央法規。</b>大學法、教師法、勞動基準法等上位法規不在本彙編內。技職相關的中央法規請用技職教育法規導航頁查詢。</li>
+  </ol>
+</section>
+
+<!-- ====================================================== 資料來源與限制 -->
+<section id="p-src" class="panel doc">
+  <h2>資料來源</h2>
+  <table>
+    <tr><th>項目</th><th>內容</th></tr>
+    <tr><td>原始文件</td><td>115 學年度全校法規彙編（學校 SharePoint 法規彙編網站）</td></tr>
+    <tr><td>取用欄位</td><td>單位、法規種類、法規名稱、核定層級、核定日期、法規全文</td></tr>
+    <tr><td>收錄範圍</td><td>29 個分頁、__NUNIT__ 個登載單位、__NLAW__ 份規章</td></tr>
+    <tr><td>切分結果</td><td>__NCARD__ 筆條文與點次，全文約 __NCHAR__ 萬字</td></tr>
+    <tr><td>介面製作</td><td>中國科技大學</td></tr>
+  </table>
+
+  <h2>處理方式</h2>
+  <p>逐份讀取彙編的法規全文欄位，先取出開頭的規章名稱與沿革，再依「第幾條」或「一、二、三」切出條文與點次，折行依句末標點與項款編號還原為段落，過程中不改字、不補字、不刪字。切分後逐行比對，確認原文每一行都落在某一筆之內或已歸入沿革欄位。</p>
+  <p>條號同時建立數字索引，所以「第十五條」與「第 15 條」查得到同一條。規章名稱自動建立省略「中國科技大學」的簡稱，因此「學則第 15 條」可直接定位。</p>
+
+  <h2>限制</h2>
+  <ol>
+    <li><b>版本固定在 115 學年度彙編。</b>本頁不會隨規章修正自動更新。</li>
+    <li><b>沒有法源對照。</b>彙編未登載各規章的法源依據，本頁亦未自行推斷。要做中央法規與校內規章的對照，須由各單位確認後另行建立。</li>
+    <li><b>表格與附件會失真。</b>部分規章的附表以文字形式存於彙編，欄位對齊不保證正確，判讀數值請看原檔。</li>
+    <li><b>六份規章彙編未附全文</b>，本頁僅保留名稱、單位與核定資訊。</li>
+    <li><b>不提供法規解釋。</b>規章如何適用，請依權責單位意見與學校行政程序辦理。</li>
+  </ol>
+
+  <h2>使用範圍</h2>
+  <p>本頁內容為學校規章，供本校師生查詢之用，並已設定不被搜尋引擎收錄。對外說明學校制度、或作為申請與申訴之依據時，請以各權責單位正式公告之文件為準。</p>
+</section>
+
+</main>
+
+<div class="scrim" id="scrim" hidden onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" hidden aria-label="條文全文">
+  <div class="dw-head">
+    <div class="g">
+      <div class="dw-meta" id="dwMeta"></div>
+      <div class="dw-title" id="dwTitle"></div>
+    </div>
+    <button onclick="closeDrawer()" aria-label="關閉">×</button>
+  </div>
+  <div class="dw-note" id="dwNote"></div>
+  <div class="dw-body" id="dwBody"></div>
+</aside>
+
+<footer class="wrap">
+  資料來源：中國科技大學 115 學年度全校法規彙編。本頁為該版彙編之快照，引用前請以 SharePoint 原檔與各權責單位公告確認版本。
+</footer>
