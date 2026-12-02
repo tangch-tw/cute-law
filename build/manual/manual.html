@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>中國科大法規導航 簡易使用手冊</title>
+<link rel="stylesheet" href="fonts/kai-r/result.css">
+<link rel="stylesheet" href="fonts/kai-b/result.css">
+<style>
+@font-face{font-family:'Tinos';font-style:normal;font-weight:400;
+  src:url(fonts/tinos-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Tinos';font-style:normal;font-weight:700;
+  src:url(fonts/tinos-latin-700-normal.woff2) format('woff2');}
+:root{ --navy:#0a419a; --ink:#1a1a1a; --dim:#5a5a5a; --line:#c9d3e4; --soft:#eef3fa; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Tinos','Moon Stars Kai T',serif;
+  color:var(--ink); font-size:12pt; line-height:1.85; text-align:justify;
+}
+.coverpage{page-break-after:always; break-after:page}
+@page cover{ margin:0 }
+.coverpage{ page:cover }
+.cover{height:297mm; width:210mm; display:flex; flex-direction:column; justify-content:center;
+  align-items:center; text-align:center; color:#fff; background:var(--navy); padding:0 24mm;}
+.cover .univ{font-size:17pt; letter-spacing:10px; margin-bottom:4mm}
+.cover .univ-en{font-size:9.5pt; letter-spacing:2.2px; opacity:.78}
+.cover .rule{width:26mm; height:1.6pt; background:#fff; opacity:.6; margin:9mm 0}
+.cover h1{font-size:33pt; line-height:1.45; margin:0; letter-spacing:3px; font-weight:700}
+.cover .sub{font-size:13pt; margin-top:7mm; line-height:2; opacity:.95}
+.cover .url{font-size:11.5pt; margin-top:9mm; font-family:'Tinos',serif;
+  border:1pt solid rgba(255,255,255,.55); border-radius:3mm; padding:3mm 8mm}
+.cover .date{font-size:11pt; margin-top:12mm; opacity:.85; letter-spacing:2px}
+
+h2{font-size:15pt; color:var(--navy); margin:0 0 3mm; padding-bottom:1.6mm;
+   border-bottom:1.2pt solid var(--navy); letter-spacing:1px;
+   page-break-after:avoid; break-after:avoid}
+h2:not(:first-child){margin-top:8mm}
+h3{font-size:12.5pt; margin:5mm 0 1.5mm; color:var(--navy);
+   page-break-after:avoid; break-after:avoid}
+p{margin:0 0 3mm}
+ol,ul{margin:0 0 3mm; padding-left:7mm}
+li{margin-bottom:1.6mm}
+b{font-weight:700}
+table{width:100%; border-collapse:collapse; font-size:11pt; margin:2mm 0 4mm;
+  page-break-inside:avoid; break-inside:avoid}
+tr{page-break-inside:avoid; break-inside:avoid}
+th,td{border:0.7pt solid var(--line); padding:2mm 3mm; text-align:left; vertical-align:top;
+      line-height:1.7}
+th{background:var(--soft); color:var(--navy); font-weight:700; white-space:nowrap}
+td.k{white-space:nowrap; color:var(--navy)}
+figure{margin:3mm 0 5mm; page-break-inside:avoid; break-inside:avoid}
+figure img{width:76%; margin:0 auto; border:0.7pt solid var(--line); border-radius:1.5mm; display:block}
+figcaption{font-size:10pt; color:var(--dim); margin-top:1.5mm; text-align:center}
+.lead{background:var(--soft); border-left:3pt solid var(--navy); padding:3mm 4mm;
+      margin:0 0 5mm; font-size:11.5pt; line-height:1.9}
+.note{border:0.7pt solid var(--line); border-left:3pt solid var(--navy);
+      padding:3mm 4mm; margin:3mm 0; font-size:11pt; line-height:1.85}
+.end{margin-top:6mm; page-break-inside:avoid; break-inside:avoid; padding-top:3mm; border-top:0.7pt solid var(--line);
+     font-size:10.5pt; color:var(--dim); line-height:1.9}
+.step{display:flex; gap:4mm; margin-bottom:3mm; page-break-inside:avoid}
+.step .n{flex:0 0 8mm; height:8mm; border-radius:50%; background:var(--navy); color:#fff;
+  font-family:'Tinos',serif; font-size:12pt; font-weight:700; display:flex;
+  align-items:center; justify-content:center; line-height:1}
+.step .t{flex:1}
+.step .t b{color:var(--navy)}
+</style>
+</head>
+<body>
+
+<!-- ============================================================ 封面 -->
+<section class="page coverpage">
+  <div class="cover">
+    <div class="univ">中國科技大學</div>
+    <div class="univ-en">CHINA UNIVERSITY OF TECHNOLOGY</div>
+    <div class="rule"></div>
+    <h1>中國科大法規導航<br>簡易使用手冊</h1>
+    <div class="rule"></div>
+    <div class="sub">115 學年度全校法規彙編線上查詢<br>供全校教職員與學生使用</div>
+    <div class="url">tangch-tw.github.io/cute-law</div>
+    <div class="date">中華民國 115 年 12 月</div>
+  </div>
+</section>
+
+<!-- ============================================================ 內頁 -->
+<section class="page">
+
+  <h2>一、這是什麼</h2>
+  <p class="lead">學校的全校法規彙編原本是一疊依單位分頁的 Word 檔，放在 SharePoint。要查一條規定，得先知道是哪個單位主辦，再開啟那份檔案逐頁找。這個頁面把每一份規章拆成條文與點次建立索引，打關鍵字就能定位到條號與全文，不必逐份開啟。</p>
+  <p>條文文字逐字取自彙編的法規全文欄位，沒有改寫、沒有摘要、沒有另加解釋。頁面只是檢索介面，法規效力以彙編原檔與各權責單位公告為準。</p>
+  <figure>
+    <img src="shots/01-cover.png" alt="封面頁">
+    <figcaption>封面會顯示目前收錄的規章份數、條文筆數、登載單位數與全文字數</figcaption>
+  </figure>
+  <p>這份手冊同時寫給學生與教職員。學生多半用來查獎助學金、住宿、請假、抵免與休退學；教職員多半用來查權責單位、核定層級與最近一次核定日期，修法時也用得上。兩種用法共用同一個查詢框，差別只在問什麼。</p>
+
+  <h2>二、三個步驟上手</h2>
+  <div class="step"><div class="n">1</div><div class="t"><b>點「法規導航」分頁。</b>封面上的「開始查詢」按鈕也會直接跳過去，游標會停在查詢框。</div></div>
+  <div class="step"><div class="n">2</div><div class="t"><b>把要問的事直接打進去。</b>不必先知道是哪個單位、哪一份規章。不知道怎麼問的時候，查詢框下方有兩排常問問題，分成「學生常問」與「教職員常問」，點一下就帶入查詢。</div></div>
+  <div class="step"><div class="n">3</div><div class="t"><b>看結果。</b>上半部先列出命中的規章與命中筆數，下半部才是條文卡片。先看是哪一份規章，再往下讀條文。</div></div>
+
+  <h2>三、三種查法</h2>
+
+  <h3>第一種　用白話問</h3>
+  <p>直接打要問的事，例如「獎學金」「宿舍怎麼申請」「兼任教師鐘點」「差旅費報支」。系統會同時比對規章名稱與條文全文，相關的規章會排在前面。</p>
+  <figure>
+    <img src="shots/02-search.png" alt="白話查詢的結果">
+    <figcaption>查「獎學金」的結果。上方先列相關規章與命中筆數，下方是條文</figcaption>
+  </figure>
+
+  <h3>第二種　直接打條號</h3>
+  <p>知道條號時，打「學則第 15 條」「學生獎懲辦法第三條」「差旅費報支要點第五點」，會切換成條號定位模式，直接顯示那一條。阿拉伯數字與國字都認得，有沒有空格都可以，規章名稱前面的「中國科技大學」可以省略。</p>
+  <figure>
+    <img src="shots/03-article.png" alt="條號定位">
+    <figcaption>打「學則第15條」會直接定位到該條，上方並標示已解讀的規章與條次</figcaption>
+  </figure>
+
+  <h3>第三種　依單位瀏覽</h3>
+  <p>左側選單位，就只看該單位主辦的規章。要盤點某個單位有哪些辦法、哪些要點，或是要確認某件事歸誰管，用這個最快。</p>
+
+  <h2>四、讀整份規章</h2>
+  <p>點規章名稱會進入閱讀模式，整份條文依序排列，上方並列出該份規章的完整沿革，也就是歷次修正的會議與日期。要看一份規章的全貌、或是要確認某一條是哪一次修正進來的，用這個方式。</p>
+  <figure>
+    <img src="shots/04-read.png" alt="整份規章的閱讀模式">
+    <figcaption>閱讀模式。上方是沿革，下方依序列出所有條文</figcaption>
+  </figure>
+
+  <h2>五、卡片上看得到什麼</h2>
+  <table>
+    <tr><th>欄位</th><th>說明</th></tr>
+    <tr><td class="k">單位</td><td>彙編中登載的主辦單位，部分到組別層級。要洽辦時先看這一欄。</td></tr>
+    <tr><td class="k">法規種類</td><td>辦法、要點、細則、規則、準則、章程、須知、注意事項等，依彙編原登載。</td></tr>
+    <tr><td class="k">核定層級</td><td>校務會議、行政會議、董事會議、校長核定，或其他會議（會標明是哪一個會議，例如「其他（教務會議）」）。<b>修正時應循原核定層級辦理</b>，這一欄可先用來判斷該送哪一個會議。</td></tr>
+    <tr><td class="k">核定日期</td><td>彙編登載的最近一次核定日期。完整沿革列在該份規章的閱讀模式上方。</td></tr>
+    <tr><td class="k">條號</td><td>條、點或款次。點條號可展開該條全文。</td></tr>
+  </table>
+
+  <h2>六、左側的篩選條件</h2>
+  <table>
+    <tr><th>條件</th><th>用途</th></tr>
+    <tr><td class="k">單位</td><td>依彙編的單位分頁篩選。括號內是該單位的規章份數。</td></tr>
+    <tr><td class="k">法規種類</td><td>只看辦法、只看要點等。盤點時好用。</td></tr>
+    <tr><td class="k">核定層級</td><td>例如只看校務會議通過的規章。修法排程與議程準備時好用。</td></tr>
+    <tr><td class="k">其他</td><td>可單獨列出彙編未附全文的規章，這幾份只保留名稱、單位與核定資訊。</td></tr>
+  </table>
+  <p>篩選條件可以疊加，也可以和查詢框一起用。例如先選「學務處」再打「住宿」，就只在學務處主辦的規章裡找住宿相關條文。</p>
+
+  <h2>七、法規縫合　給行政單位的對照表</h2>
+  <p>這個分頁把教育部的法規與本校規章接起來，用途是盤點：本校某份規章所援引的教育部法規，在該份規章核定之後有沒有再修正、修正了哪幾條。</p>
+  <figure>
+    <img src="shots/05-fit.png" alt="法規縫合分頁">
+    <figcaption>建議檢視清單。依變動條數排序，並列出實際動過的條次</figcaption>
+  </figure>
+  <p>四個子分頁的意思是：<b>建議檢視</b>是上位法規確實動過條文、建議權責單位核對的組別；<b>已對接</b>是全部成立的對應關係；<b>主題盤點</b>依議題歸類；<b>教育部要求學校自訂</b>則是中央法規明文要求學校訂定規章的條文，可用來檢查本校有沒有漏訂。</p>
+  <div class="note">上位法規修正未必動到本校規章所依據的部分，這份清單只是提示。是否需要配合修正，仍請權責單位就條文內容實質核對後認定。</div>
+
+  <h2>八、學生與教職員各自常問的事</h2>
+  <table>
+    <tr><th>學生常問</th><th>教職員常問</th></tr>
+    <tr><td>有哪些獎學金、宿舍怎麼申請、請假怎麼辦、學分抵免、休學退學復學、轉系轉學程、工讀金、急難救助、學雜費減免、畢業門檻、成績不及格、校外實習、學生獎懲、學生申訴、學位考試</td>
+        <td>兼任教師鐘點、教師評審升等、差旅費報支、採購作業、經費核銷、場地借用、教師請假、退休撫卹資遣、產學合作計畫、研究計畫助理、性別平等、資訊安全、安全衛生、內部控制、委員會設置、教職員獎懲</td></tr>
+  </table>
+  <p>這兩排按鈕就在查詢框下方，點一下即帶入查詢，不必自己想關鍵字。</p>
+
+  <h2>九、常見問題</h2>
+  <table>
+    <tr><th>狀況</th><th>怎麼處理</th></tr>
+    <tr><td>查不到想找的規定</td><td>換個說法再試。系統比對的是條文原文的用字，口語說法未必出現在條文裡。例如「獎學金」比「補助」好找，「請假」比「不能來上課」好找。</td></tr>
+    <tr><td>結果太多</td><td>先用左側的單位篩選縮小範圍，再搭配法規種類。</td></tr>
+    <tr><td>打條號卻沒定位到</td><td>確認規章名稱有沒有打對。名稱可以省略「中國科技大學」，但主要名稱要正確，例如「學則」「學生獎懲辦法」。</td></tr>
+    <tr><td>查到的規章標示「彙編未附全文」</td><td>彙編本身沒有附上那份規章的全文，本頁僅保留名稱、單位與核定資訊，請逕洽主辦單位索取。</td></tr>
+    <tr><td>手機上看不方便</td><td>頁面有針對手機調整過。也可以用 Safari 或 Chrome 開啟後加入主畫面，點開是全螢幕。</td></tr>
+    <tr><td>要申請某項補助，找得到規定卻找不到表單</td><td>這裡只有規章，沒有表單與期程，請看該單位的公告或洽承辦人。</td></tr>
+  </table>
+
+  <h2>十、使用前要知道的五件事</h2>
+  <ol>
+    <li><b>以彙編原檔為準。</b>本頁是全校法規彙編的快照。規章修正後，以各單位公告與 SharePoint 上的原檔為準，正式引用前請確認版本。</li>
+    <li><b>核定層級決定修正程序。</b>要修改一份規章，須循其原核定層級提案。卡片上的核定層級可先用來判斷該送哪一個會議。</li>
+    <li><b>這裡只有校內規章，沒有中央法規。</b>大學法、教師法、勞動基準法等上位法規不在本彙編內。技職相關的中央法規請改用技職教育法規導航頁查詢。</li>
+    <li><b>這裡沒有表單與期程。</b>要申請什麼、什麼時候截止、找誰辦，請看該單位的公告。</li>
+    <li><b>條文是機器切分的。</b>切分依據是條號與點次的格式。少數格式特殊的規章可能切得不理想，遇到時請改用閱讀模式看整份全文。</li>
+  </ol>
+
+  <h2>十一、資料來源與製作說明</h2>
+  <table>
+    <tr><td class="k">資料來源</td><td>學校 SharePoint 上的《115 學年度全校法規彙編》，由各單位自行維護。</td></tr>
+    <tr><td class="k">處理方式</td><td>逐份讀取彙編的法規全文欄位，依條號與點次切分建立索引。條文文字未經改寫。</td></tr>
+    <tr><td class="k">法規縫合</td><td>比對教育部《技術及職業教育法規選輯》與本校規章，並向全國法規資料庫取回歷史條文逐條核對。</td></tr>
+    <tr><td class="k">更新方式</td><td>彙編更新後重新產生。頁面封面所列數字即為該次收錄的實際筆數。</td></tr>
+  </table>
+
+  <div class="end">
+    本頁供本校教職員生查詢之用，不對外開放索引。法規效力以彙編原檔與各權責單位公告為準，
+    本頁不提供法規解釋。使用上若發現切分錯誤或資料有誤，請逕洽建置單位。
+  </div>
+
+</section>
+</body>
+</html>

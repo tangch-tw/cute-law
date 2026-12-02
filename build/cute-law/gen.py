@@ -24,6 +24,9 @@ ASK_T = ['兼任教師鐘點', '教師評審升等', '差旅費報支', '採購�
          '性別平等', '資訊安全', '安全衛生', '內部控制', '委員會設置', '教職員獎懲']
 
 nchar = sum(len(c['t']) for c in CARDS)
+# 彙編未附全文者：該規章沒有任何條文卡片
+has_card = set(c['l'] for c in CARDS)
+n_notext = sum(1 for i in range(len(LAWS)) if i not in has_card)
 meta = {'src': '中國科技大學 115 學年度全校法規彙編',
         'nlaw': len(LAWS), 'ncard': len(CARDS), 'nchar': nchar}
 slim = {'meta': meta,
@@ -48,6 +51,8 @@ rep = {
     '__NCARD__': '{:,}'.format(len(CARDS)),
     '__NUNIT__': str(len(set(l['unit'] for l in LAWS))),
     '__NCHAR__': '%.1f' % (nchar / 10000.0),
+    '__NSHEET__': str(len(sheets)),
+    '__NNOTEXT__': str(n_notext),
 }
 for k, v in rep.items():
     app = app.replace(k, v)

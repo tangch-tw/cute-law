@@ -95,3 +95,20 @@ GitHub Pages 建置約一到兩分鐘。驗證時注意瀏覽器的 HTTP 快取�
 3. **`index.html` 約 3.2 MB**，以 git push 上傳，不要用 GitHub 網頁介面拖檔，
    以免與 repo 內的建置程式脫節。
 4. 頁面設定 `noindex,nofollow`，維持不變。
+
+---
+
+## 七、使用手冊
+
+`build/manual/` 放簡易使用手冊的原始檔與成品，版型比照技職教育法規導航那一本。
+
+```bash
+cd /home/claude/cute-law/manual
+node shots.js      # 需先以 python3 -m http.server 8788 在 /home/claude/cute-law 起站
+node pdf.js        # 輸出 中國科大法規導航_簡易使用手冊.pdf
+```
+
+字型（Moon Stars Kai T 與 Tinos）未隨 repo 保存，體積約 23 MB，
+重建時從 `/home/claude/tvet/manual/fonts` 複製，或另行取得同名字型。
+手冊內文刻意不寫死規章份數，改以「封面會顯示目前收錄的份數」敘述，
+資料更新後不必改手冊。
