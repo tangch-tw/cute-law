@@ -102,11 +102,24 @@ GitHub Pages 建置約一到兩分鐘。驗證時注意瀏覽器的 HTTP 快取�
 
 `build/manual/` 放簡易使用手冊的原始檔與成品，版型比照技職教育法規導航那一本。
 
+兩本：`manual.html` 是八頁的簡易版，`full.html` 是 21 頁的完整版。
+
 ```bash
-cd /home/claude/cute-law/manual
-node shots.js      # 需先以 python3 -m http.server 8788 在 /home/claude/cute-law 起站
-node pdf.js        # 輸出 中國科大法規導航_簡易使用手冊.pdf
+cd /home/claude/cute-law
+python3 -m http.server 8788 &          # 截圖需要本機站
+cd manual
+node shots.js                          # 12 張實機畫面，含手機版
+node pdf.js                            # 簡易版 PDF
+python3 -I build.py                    # 完整版：把附錄換成目前資料
+node pdf-full.js                       # 產生 PDF（此時目次還沒有頁碼）
+python3 -I toc.py                      # 依 PDF 實際分頁補上目次頁碼
+node pdf-full.js                       # 再產生一次，完成
 ```
+
+完整版的附錄一到三（單位、法規種類、核定層級）由 `build.py` 讀 `cute_data.json`
+產生，彙編更新後重跑即可。內文刻意不寫死份數，不必跟著改。
+`toc.py` 以 pdftotext 逐頁找標題定位，補頁碼不會改變分頁；若有標題找不到，
+它會把名稱列出來。
 
 字型（Moon Stars Kai T 與 Tinos）未隨 repo 保存，體積約 23 MB，
 重建時從 `/home/claude/tvet/manual/fonts` 複製，或另行取得同名字型。
