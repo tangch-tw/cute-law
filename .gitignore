@@ -1,0 +1,18 @@
+# build/setup.sh 會把 build/cute-law/ 的建置程式複製到本 repo 根目錄
+# （根目錄即 /home/claude/cute-law，也就是建置程式預期的絕對路徑）。
+# 這些根目錄的複本是每次重建的工作檔，正本在 build/cute-law/，不入版控，
+# 以免同一支程式在 repo 裡出現兩份而逐漸分歧。
+# 路徑前的 / 表示只忽略根目錄這一層，不影響 build/ 底下的正本。
+/_head.html
+/app.js
+/body.html
+/build.py
+/diffrules.py
+/extract.py
+/gen.py
+/test.js
+
+# 重建過程產生的中間資料（gen.py 的輸入），成品是根目錄的 index.html
+/rules.json
+/rules_new.json
+/cute_data.json
